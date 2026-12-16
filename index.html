@@ -65,6 +65,20 @@
     .field-note{font-size:.9rem;font-weight:400;opacity:.8;margin-top:4px}
     .note{text-align:center;font-size:.95rem;margin-top:14px;opacity:.85}
     #err{color:#a3261b;min-height:1.8em;text-align:center}
+
+    .price-panel{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #0b2a4a0d}
+    .price-main{text-align:center;margin-bottom:18px}
+    .price-main strong{display:block;font-size:2.2rem;color:var(--green);line-height:1.4}
+    .price-table{max-width:100%;margin-top:12px}
+    .price-table th,.price-table td{text-align:center}
+    .total-box{margin-top:16px;padding:14px;background:#eaf1f8;border-radius:12px;text-align:center}
+    .total-box strong{font-size:1.45rem;color:var(--blue)}
+    .review-summary{text-align:center;margin-bottom:18px}
+    .stars{color:#d69b20;letter-spacing:3px;font-size:1.5rem;direction:ltr;display:inline-block}
+    .review-form{max-width:540px;margin:18px auto 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .review-form select,.review-form textarea{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;margin-top:5px}
+    .review-form textarea{min-height:100px;resize:vertical}
+    .review-note{font-size:.9rem;color:#526579;text-align:center;margin-top:10px}
     .about{background:#eaf1f8;text-align:center;border-radius:16px;padding:22px}
     footer{background:var(--dark);color:#fff;text-align:center;padding:24px;margin-top:24px}
     footer a{color:#fff}
@@ -80,6 +94,8 @@
     <nav class="navlinks" aria-label="التنقل الرئيسي">
       <a href="https://farisabduallah.github.io/HOOD/">الموقع الرئيسي</a>
       <a href="#specs">المواصفات</a>
+      <a href="#price">السعر</a>
+      <a href="#reviews">التقييمات</a>
       <a class="nav-cta" href="#order">اطلب السعر</a>
     </nav>
   </div>
@@ -146,6 +162,60 @@
       </div>
     </section>
 
+
+    <section id="price">
+      <h2>السعر حسب الكمية</h2>
+      <div class="price-panel">
+        <div class="price-main">
+          <span>سعر القطعة الواحدة</span>
+          <strong>80 ريال سعودي</strong>
+          <span>سعر ثابت — لا توجد زيادة أو خصومات حسب الكمية</span>
+        </div>
+        <table class="price-table">
+          <tbody>
+            <tr><th>الكمية</th><th>السعر الإجمالي</th></tr>
+            <tr><td>1 قطعة</td><td>80 ريال</td></tr>
+            <tr><td>10 قطع</td><td>800 ريال</td></tr>
+            <tr><td>50 قطعة</td><td>4,000 ريال</td></tr>
+            <tr><td>100 قطعة</td><td>8,000 ريال</td></tr>
+          </tbody>
+        </table>
+        <p class="note">جميع الأسعار بالريال السعودي، وسعر القطعة ثابت عند 80 ريالاً مهما كانت الكمية.</p>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2>تقييمات العملاء</h2>
+      <div class="price-panel">
+        <div class="review-summary">
+          <div class="stars" aria-label="لا توجد تقييمات بعد">☆☆☆☆☆</div>
+          <h3>لا توجد تقييمات بعد</h3>
+          <p>كن أول من يقيّم هذا المنتج.</p>
+        </div>
+        <form class="review-form" id="reviewForm">
+          <label for="reviewName">اسمك أو اسم الشركة
+            <input id="reviewName" name="reviewName" maxlength="100" required>
+          </label>
+          <label for="reviewRating">تقييمك
+            <select id="reviewRating" name="reviewRating" required>
+              <option value="">اختر عدد النجوم</option>
+              <option value="5">5 نجوم — ممتاز</option>
+              <option value="4">4 نجوم — جيد جداً</option>
+              <option value="3">3 نجوم — جيد</option>
+              <option value="2">نجمتان — مقبول</option>
+              <option value="1">نجمة واحدة — ضعيف</option>
+            </select>
+          </label>
+          <label for="reviewText">اكتب رأيك عن المنتج
+            <textarea id="reviewText" name="reviewText" maxlength="1000" required></textarea>
+          </label>
+          <button class="btn" type="submit">إرسال التقييم عبر واتساب</button>
+          <p class="review-note">سيصل تقييمك إلى فريق هود للمراجعة قبل نشره على الموقع. لا يتم عرض تقييمات غير حقيقية.</p>
+          <p id="reviewErr" role="alert" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <section id="order">
       <h2>اطلب عرض السعر</h2>
       <form id="orderForm">
@@ -158,6 +228,7 @@
           <span class="field-note">يمكنك استخدام تحديد الموقع أو لصق رابط الموقع، ولا يلزم إدخال الاثنين.</span>
         </label>
         <label for="qty">الكمية<input id="qty" name="qty" type="number" min="1" step="1" value="1" required></label>
+        <div class="total-box" aria-live="polite">الإجمالي التقديري: <strong id="orderTotal">80 ريال</strong></div>
         <button class="btn" type="submit">إرسال الطلب عبر واتساب</button>
         <p id="err" role="alert" aria-live="polite"></p>
       </form>
@@ -191,6 +262,30 @@
   const locLink = document.getElementById('loclink');
   let detectedLocation = '';
   document.getElementById('year').textContent = new Date().getFullYear();
+
+
+  // حساب إجمالي الطلب بسعر ثابت قدره 80 ريالاً للقطعة.
+  const unitPrice = 80;
+  const qtyInput = document.getElementById('qty');
+  const orderTotal = document.getElementById('orderTotal');
+  function updateOrderTotal() {
+    const quantity = Math.max(1, Math.floor(Number(qtyInput.value) || 1));
+    orderTotal.textContent = (quantity * unitPrice).toLocaleString('en-US') + ' ريال';
+  }
+  qtyInput.addEventListener('input', updateOrderTotal);
+  updateOrderTotal();
+
+  // استقبال التقييم عبر واتساب لمراجعته قبل نشره.
+  document.getElementById('reviewForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const reviewName = document.getElementById('reviewName').value.trim();
+    const reviewRating = document.getElementById('reviewRating').value;
+    const reviewText = document.getElementById('reviewText').value.trim();
+    if (!reviewName || !reviewRating || !reviewText) return;
+    const reviewMessage = `تقييم جديد لمنتج ADM100TC\\nالاسم: ${reviewName}\\nالتقييم: ${reviewRating} من 5\\nالرأي: ${reviewText}`;
+    const reviewUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(reviewMessage);
+    window.open(reviewUrl, '_blank', 'noopener,noreferrer');
+  });
 
   // تحديد موقع العميل عبر GPS بعد موافقته.
   locButton.addEventListener('click', function () {
