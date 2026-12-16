@@ -7,69 +7,101 @@
 <meta name="description" content="زيت الكركار للعناية التقليدية بالشعر بسعر 50 ريال. اطلب عبر واتساب.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#2f1c10;--gold:#b8862f;--cream:#fbf6ec;--line:#eadcc0}
+
+/* ---- الألوان: غيّر هذه القيم لتغيير لون الصفحة ---- */
+:root{--dark:#14432f;--gold:#2e8b57;--cream:#f5faf4;--line:#d3e6d3}
+
+/* ---- التنسيق العام والخط ---- */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--cream);color:var(--dark);font-family:Tajawal,Tahoma,sans-serif;line-height:1.8;padding-bottom:84px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+/* ---- الشريط العلوي ---- */
 header{background:var(--dark);color:#fff;padding:14px 0}
 header .wrap{display:flex;justify-content:space-between;align-items:center}
 header b{font-size:1.25rem}
-header a{color:#f1d9a6;text-decoration:none;font-weight:700;margin-inline-start:18px}
+header a{color:#c9ecd2;text-decoration:none;font-weight:700;margin-inline-start:18px}
+
+/* ---- العناوين والمسافات ---- */
 section{padding:52px 0}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.25;font-weight:800}
+h1{font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.25;font-weight:800}
 h2{font-size:1.75rem;text-align:center;margin-bottom:28px}
+
+/* ---- الواجهة: الصورة والسعر والأزرار ---- */
 .hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:36px;align-items:center}
-.photo{aspect-ratio:1;border-radius:28px;background:#f1e4c9;display:grid;place-items:center;overflow:hidden;box-shadow:0 20px 45px #2f1c1022}
+.photo{aspect-ratio:1;border-radius:28px;background:#e1f0e1;display:grid;place-items:center;overflow:hidden;box-shadow:0 20px 45px #14432f22}
 .photo img{width:100%;height:100%;object-fit:cover}
+.soldout{color:#a3261b;font-weight:800;font-size:1.3rem}
 .price{font-size:2.3rem;font-weight:800;color:var(--gold);margin:10px 0 18px}
 .btn{display:inline-block;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:14px 38px;font-family:inherit;font-size:1.1rem;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
 .btn:hover{background:var(--gold)}
+
+/* ---- البطاقات والفوائد ---- */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card,details,form,.place{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
 .card h3{color:var(--gold);margin-bottom:6px}
-.alt{background:#f5ecd9}
+.alt{background:#e8f3e7}
+
+/* ---- نموذج الطلب ---- */
 form{max-width:540px;margin:0 auto}
 label{display:block;font-weight:700;margin-bottom:14px}
-input{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #d8c6a3;border-radius:12px;font:inherit;color:var(--dark)}
+input{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #b7d3bd;border-radius:12px;font:inherit;color:var(--dark)}
 form .btn{width:100%}
 .total{font-size:1.25rem;font-weight:800;margin-bottom:14px}
 #locbtn{background:#fff;color:var(--dark);border:2px solid var(--dark)}
 #locmsg{min-height:1.8em;margin:6px 0}
 #err{color:#a3261b;min-height:1.8em;margin-top:8px}
+
+/* ---- الموقع والأسئلة الشائعة وأسفل الصفحة ---- */
 .place{text-align:center}
 .place iframe{width:100%;height:320px;border:0;border-radius:12px;margin:14px 0}
 details{margin:0 auto 12px;max-width:720px}
 summary{font-weight:700;cursor:pointer}
-footer{background:var(--dark);color:#e9dcc3;text-align:center;padding:28px 16px}
+footer{background:var(--dark);color:#d7eadb;text-align:center;padding:28px 16px}
 .bar{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800}
 .bar .btn{padding:10px 30px}
+.card ul{padding-inline-start:20px}
+.slogan{text-align:center;font-weight:800;font-size:1.25rem;margin-top:24px}
+.note{text-align:center;font-size:.95rem;opacity:.8;margin-top:8px}
+
+/* ---- إخفاء العناصر ---- */
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+
+<!-- ========== ١. الشريط العلوي: اسم المتجر وروابط التنقل ========== -->
 <header><div class="wrap"><b>زيت الكركار</b><nav><a href="#place">موقعنا</a><a href="#order">اطلب</a></nav></div></header>
 
+
+<!-- ========== ٢. الواجهة: العنوان والنبذة والسعر وصورة المنتج (product.jpg) ========== -->
 <div class="wrap">
 <section class="hero">
   <div>
-    <h1>زيت الكركار<br>عناية تقليدية بشعرك</h1>
-    <p>ترطيب ونعومة ولمعان ضمن روتين بسيط.</p>
-    <div class="price">50 ريال</div>
+    <h1>🌿 زيت الكركار والودك السوداني<br>سر من أسرار العناية الطبيعية</h1>
+    <p>من كنوز الطبيعة والتراث السوداني، يأتي الكركار والودك، وهما من الدهون الطبيعية التي عُرفت واستخدمت منذ أجيال في العناية بالشعر والبشرة.</p>
+    <div class="price"><span class="pv">50</span> ريال</div>
+    <p id="soldout" class="soldout" hidden>نفدت الكمية حالياً، وسنعلن عند توفرها.</p>
     <a class="btn" href="#order">اطلب الآن</a>
   </div>
   <div class="photo"><img src="product.jpg" alt="عبوة زيت الكركار" onerror="this.parentNode.textContent='صورة المنتج'"></div>
 </section>
 
+
+<!-- ========== ٣. فوائد المنتج ========== -->
 <section>
-  <h2>لماذا زيت الكركار؟</h2>
+  <h2>✨ فوائدهما المحتملة</h2>
   <div class="grid">
-    <div class="card"><h3>ترطيب</h3><p>يساعد على ترطيب الشعر الجاف وأطرافه.</p></div>
-    <div class="card"><h3>نعومة ولمعان</h3><p>يمنح الشعر مظهراً أنعم ويسهّل تمشيطه.</p></div>
-    <div class="card"><h3>سهل الاستخدام</h3><p>كمية صغيرة تكفي ضمن روتين العناية المعتاد.</p></div>
+    <div class="card"><h3>للشعر</h3><ul><li>ترطيب الشعر الجاف.</li><li>تقليل الهيشان والجفاف.</li><li>تليين الشعر وتسهيل تسريحه.</li><li>منح الشعر مظهراً لامعاً.</li><li>تقليل التقصف الناتج عن الجفاف.</li></ul></div>
+    <div class="card"><h3>للبشرة</h3><ul><li>ترطيب البشرة الجافة.</li><li>تليين المناطق الخشنة.</li><li>الحد من فقدان الرطوبة.</li><li>المساعدة في حماية الجلد من الجفاف.</li></ul></div>
   </div>
+  <p class="slogan">💚 الطبيعة والتراث يلتقيان في منتج سوداني أصيل.</p>
+  <p class="note">ملاحظة: هذه فوائد ترطيبية محتملة، ولا توجد أدلة علمية كافية على أن الكركار أو الودك يعالجان الصلع أو ينبتان الشعر.</p>
 </section>
 
+
+<!-- ========== ٤. طريقة الاستخدام ========== -->
 <section>
   <h2>طريقة الاستخدام</h2>
   <div class="grid">
@@ -80,6 +112,8 @@ footer{background:var(--dark);color:#e9dcc3;text-align:center;padding:28px 16px}
 </section>
 </div>
 
+
+<!-- ========== ٥. نموذج الطلب: يرسل البيانات إلى واتساب ========== -->
 <section class="alt" id="order"><div class="wrap">
   <h2>أرسل طلبك</h2>
   <form id="f">
@@ -95,6 +129,8 @@ footer{background:var(--dark);color:#e9dcc3;text-align:center;padding:28px 16px}
   </form>
 </div></section>
 
+
+<!-- ========== ٦. موقع المتجر والخريطة ========== -->
 <div class="wrap">
 <section id="place">
   <h2>موقعنا</h2>
@@ -105,6 +141,8 @@ footer{background:var(--dark);color:#e9dcc3;text-align:center;padding:28px 16px}
   </div>
 </section>
 
+
+<!-- ========== ٧. الأسئلة الشائعة ========== -->
 <section>
   <h2>أسئلة شائعة</h2>
   <details><summary>كم رسوم التوصيل؟</summary><p>نحددها لك حسب مدينتك عند تأكيد الطلب.</p></details>
@@ -113,15 +151,32 @@ footer{background:var(--dark);color:#e9dcc3;text-align:center;padding:28px 16px}
 </section>
 </div>
 
-<footer>زيت الكركار © 2026</footer>
-<div class="bar"><span>50 ريال</span><a class="btn" href="#order">اطلب الآن</a></div>
 
+<!-- ========== ٨. أسفل الصفحة والوسوم، والشريط الثابت للطلب ========== -->
+<footer>زيت الكركار © 2026<p>#الكركار #الودك #التراث_السوداني #العناية_الطبيعية #جمال_الشعر</p></footer>
+<div class="bar"><span><span class="pv">50</span> ريال</span><a class="btn" href="#order">اطلب الآن</a></div>
+
+<!-- ========== ٩. الإعدادات والبرمجة ========== -->
 <script>
-// ===== عدّل هذين السطرين فقط =====
+// ===== الإعدادات: عدّل هنا فقط =====
 const WHATSAPP = "966XXXXXXXXX";  // رقم العمل، مثال: 9665XXXXXXXX
-const ADDRESS  = "";              // مثال: "حي ...، شارع ...، المدينة"
-// ==================================
+const ADDRESS  = "";              // عنوان المتجر، ويترك فارغاً إن لم يوجد
+const PRICE    = 50;              // سعر العبوة بالريال
+const SOLD_OUT = false;           // اكتب true عند انتهاء الكمية
+// ====================================
+
 const $ = id => document.getElementById(id);
+// عرض السعر في كل أماكنه
+document.querySelectorAll('.pv').forEach(e => e.textContent = PRICE);
+$('total').textContent = PRICE;
+
+// عند نفاد الكمية: إظهار التنبيه وإخفاء الطلب
+if (SOLD_OUT) {
+  $('soldout').hidden = false;
+  document.querySelectorAll('a[href="#order"], #order, .bar').forEach(e => e.hidden = true);
+}
+
+// خريطة المتجر: تظهر إذا كُتب العنوان
 if (ADDRESS) {
   const q = encodeURIComponent(ADDRESS);
   $('addr').textContent = ADDRESS;
@@ -129,8 +184,11 @@ if (ADDRESS) {
   $('maplink').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
   $('map').hidden = $('maplink').hidden = false;
 }
+// حساب الكمية والإجمالي
 const qty = () => Math.max(1, parseInt($('qty').value, 10) || 1);
-$('qty').oninput = () => $('total').textContent = qty() * 50;
+$('qty').oninput = () => $('total').textContent = qty() * PRICE;
+
+// زر تحديد موقع العميل
 let myLoc = '';
 $('locbtn').onclick = () => {
   const say = t => $('locmsg').textContent = t;
@@ -142,10 +200,12 @@ $('locbtn').onclick = () => {
     say('✅ تم تحديد موقعك، وسيُرسل مع الطلب.');
   }, fail, {enableHighAccuracy:true, timeout:15000});
 };
+
+// تجهيز رسالة الطلب وفتح واتساب
 $('f').onsubmit = e => {
   e.preventDefault();
   if (!/^\d{10,15}$/.test(WHATSAPP)) { $('err').textContent = 'الطلب غير متاح حالياً.'; return; }
-  const m = `طلب جديد: زيت الكركار\nالاسم: ${$('name').value}\nالمدينة: ${$('city').value}${($('loclink').value || myLoc) ? '\nالموقع: ' + ($('loclink').value || myLoc) : ''}\nالكمية: ${qty()}\nالإجمالي: ${qty()*50} ريال (بدون التوصيل)`;
+  const m = `طلب جديد: زيت الكركار\nالاسم: ${$('name').value}\nالمدينة: ${$('city').value}${($('loclink').value || myLoc) ? '\nالموقع: ' + ($('loclink').value || myLoc) : ''}\nالكمية: ${qty()}\nالإجمالي: ${qty()*PRICE} ريال (بدون التوصيل)`;
   window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(m), '_blank');
 };
 </script>
